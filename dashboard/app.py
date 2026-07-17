@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+from pathlib import Path
 
 # -------------------------------------------------------
 # Page Configuration
@@ -20,9 +21,9 @@ st.set_page_config(
 @st.cache_data
 def load_data():
 
-    df = pd.read_csv(
-        "../data/processed/processed_sales_data.csv"
-    )
+    BASE_DIR = Path(__file__).resolve().parent.parent
+    DATA_FILE = BASE_DIR / "data" / "processed" / "processed_sales_data.csv"
+    df = pd.read_csv(DATA_FILE) 
 
     df["Order Date"] = pd.to_datetime(df["Order Date"])
     df["Ship Date"] = pd.to_datetime(df["Ship Date"])
