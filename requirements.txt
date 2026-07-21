@@ -1,5 +1,6 @@
+python
 streamlit
 pandas
 numpy
 plotly
-openpyxl
+git and github
